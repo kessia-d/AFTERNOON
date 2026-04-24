@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Marketplace - Buy & Sell</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        
+        body { line-height: 1.6; color: #333; }
+        
+        header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; padding: 18px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        
+        .logo { font-size: 24px; font-weight: bold; }
+        
+        nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 20px; }
+        
+        nav ul li a { color: white; text-decoration: none; padding: 8px 12px; border-radius: 5px; transition: all 0.3s ease; }
+        
+        nav ul li a:hover { background: rgba(255,255,255,0.2); }
+        
+        .hero { min-height: 85vh; background: linear-gradient(135deg, #1e3a8a, #2563eb); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 20px; }
+        
+        .hero h1 { font-size: 52px; margin-bottom: 15px; }
+        
+        .hero p { font-size: 18px; margin-bottom: 30px; max-width: 600px; }
+        
+        .hero-buttons { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        
+        .btn { padding: 14px 28px; border: 2px solid white; background: transparent; color: white; font-size: 16px; cursor: pointer; border-radius: 8px; transition: all 0.3s ease; text-decoration: none; display: inline-block; }
+        
+        .btn:hover { background: white; color: #1e3a8a; }
+        
+        .btn-primary { background: #ef4444; border-color: #ef4444; }
+        
+        .btn-primary:hover { background: #dc2626; border-color: #dc2626; }
+        
+        section { padding: 70px 50px; text-align: center; }
+        
+        .about { background: white; }
+        
+        .features { background: #f8fafc; }
+        
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        
+        .feature-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s ease; }
+        
+        .feature-card:hover { transform: translateY(-5px); }
+        
+        .feature-card h3 { color: #2563eb; margin-bottom: 10px; }
+        
+        .contact-form { max-width: 600px; margin: 40px auto; }
+        
+        .form-group { margin: 18px 0; }
+        
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+        
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1); }
+        
+        .contact-form button { width: 100%; padding: 12px; background: #1e3a8a; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; transition: background 0.3s ease; }
+        
+        .contact-form button:hover { background: #1e40af; }
+        
+        footer { background: #1e3a8a; color: white; text-align: center; padding: 25px; }
+        
+        h2 { font-size: 36px; margin-bottom: 20px; color: #1e3a8a; }
+        
+        .menu-toggle { display: none; font-size: 24px; cursor: pointer; }
+        
+        @media(max-width: 768px) {
+            header { padding: 15px 20px; }
+            nav ul { flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: #1e3a8a; width: 100%; display: none; padding: 20px; gap: 10px; }
+            nav ul.show { display: flex; }
+            .menu-toggle { display: block; }
+            .hero h1 { font-size: 36px; }
+            .hero p { font-size: 16px; }
+            section { padding: 40px 20px; }
+            h2 { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <div class="logo">🏪 SmartMarket</div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <nav>
+            <ul id="menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="register.html" style="background: #ef4444; padding: 8px 16px; border-radius: 5px;">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <h1>Welcome to SmartMarket</h1>
+        <p>Connect buyers and sellers in one powerful marketplace platform. Start buying or selling today!</p>
+        <div class="hero-buttons">
+            <a href="register.html" class="btn btn-primary">Get Started</a>
+            <a href="dashboard.html" class="btn">View Dashboard</a>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>SmartMarket is a modern marketplace platform designed to help sellers reach customers and customers find quality products. Simple, secure, and efficient.</p>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>📦 Easy Listings</h3>
+                <p>Sellers can quickly create and manage product listings with detailed descriptions and pricing.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🛒 Smart Shopping</h3>
+                <p>Customers can browse, filter, and purchase products safely with secure payment options.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💬 Direct Contact</h3>
+                <p>Communicate directly with buyers or sellers to discuss details and close deals.</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Analytics</h3>
+                <p>Sellers get insights into sales performance and customer behavior.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🔒 Secure Platform</h3>
+                <p>Your data is protected with industry-standard security measures.</p>
+            </div>
+            <div class="feature-card">
+                <h3>⚡ Fast & Reliable</h3>
+                <p>Experience smooth performance and quick load times across all devices.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="background: white;">
+        <h2>Get In Touch</h2>
+        <form class="contact-form" onsubmit="handleContact(event)">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 SmartMarket. Connecting buyers and sellers worldwide. All rights reserved.</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="../js/helper.js"></script>
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("menu");
+            menu.classList.toggle("show");
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const message = document.getElementById("message").value;
+
+            if (validators.isNotEmpty(name) && validators.isEmail(email) && validators.isNotEmpty(message)) {
+                messages.showSuccess("Thank you! We'll respond soon.");
+                document.querySelector(".contact-form").reset();
+            } else {
+                messages.showError("Please fill in all fields correctly.");
+            }
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById("menu").classList.remove("show");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SmartMarket</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #0f172a, #1a2744); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { background: #1e293b; padding: 40px; border-radius: 18px; width: 100%; max-width: 420px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+        h2 { color: #e2e8f0; text-align: center; margin-bottom: 30px; font-size: 28px; }
+        .field { margin-bottom: 18px; }
+        label { display: block; color: #cbd5e1; margin-bottom: 8px; font-weight: 500; }
+        input { width: 100%; padding: 12px 14px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: 12px; font-size: 15px; }
+        input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+        button { width: 100%; padding: 12px; background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; border-radius: 12px; font-size: 16px; cursor: pointer; transition: all 0.3s; margin-top: 10px; }
+        button:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+        .footer { text-align: center; color: #94a3b8; margin-top: 20px; }
+        .footer a { color: #3b82f6; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+        .error { color: #ef4444; font-size: 14px; margin-top: 5px; }
+        .loader { display: none; width: 20px; height: 20px; border: 3px solid #334155; border-top: 3px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite; margin: 10px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🔐 Login</h2>
+        <form id="loginForm">
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="your@email.com" required>
+                <div class="error" id="emailError"></div>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+                <div class="error" id="passwordError"></div>
+            </div>
+            <div class="loader" id="loader"></div>
+            <button type="submit" id="submitBtn">Sign In</button>
+        </form>
+        <p class="footer">Don't have an account? <a href="register.html">Create one</a></p>
+    </div>
+    <script src="../js/helper.js"></script>
+    <script>
+        // Clear errors when user types
+        document.getElementById('email').addEventListener('input', () => {
+            document.getElementById('emailError').textContent = '';
+        });
+        document.getElementById('password').addEventListener('input', () => {
+            document.getElementById('passwordError').textContent = '';
+        });
+        
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const loader = document.getElementById('loader');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            // Clear errors
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('passwordError').textContent = '';
+            
+            // Validate
+            let isValid = true;
+            if (!email) {
+                document.getElementById('emailError').textContent = 'Email is required';
+                isValid = false;
+            } else if (!validators.isEmail(email)) {
+                document.getElementById('emailError').textContent = 'Invalid email format';
+                isValid = false;
+            }
+            
+            if (!password) {
+                document.getElementById('passwordError').textContent = 'Password is required';
+                isValid = false;
+            }
+            
+            if (!isValid) return;
+            
+            loader.style.display = 'block';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch('http://localhost:5000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await response.json();
+                
+                if (response.ok) {
+                    storage.set('token', data.token);
+                    storage.set('user', data.user);
+                    messages.showSuccess('Login successful!');
+                    setTimeout(() => window.location.href = 'dashboard.html', 1500);
+                } else {
+                    if (data.message && data.message.toLowerCase().includes('email')) {
+                        document.getElementById('emailError').textContent = data.message;
+                    } else if (data.message && data.message.toLowerCase().includes('password')) {
+                        document.getElementById('passwordError').textContent = data.message;
+                    } else {
+                        messages.showError(data.message || 'Login failed');
+                    }
+                }
+            } catch (error) {
+                messages.showError('Connection error. Is the server running on port 5000?');
+                console.error('Login error:', error);
+            } finally {
+                loader.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
